@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import RouteDecision from './RouteDecision'
 
 const budgetColours = ['bg-emerald-50', 'bg-blue-50', 'bg-purple-50']
 
@@ -11,6 +12,7 @@ export default function ComprehensiveCityGuide({ city, editorial }) {
         <h2 className="text-3xl font-bold text-gray-900 mb-4">How I would plan a first trip to {city.name}</h2>
         <p className="text-gray-700 text-lg leading-relaxed mb-4">{editorial.attractionsIntro}</p>
         <p className="text-gray-700 leading-relaxed">{editorial.itinerary}</p>
+        <RouteDecision slug={city.slug} />
       </section>
 
       <section id="places" className="mb-16 scroll-mt-36">

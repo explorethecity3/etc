@@ -18,7 +18,7 @@
     {"name":"Jama Masjid","description":"One of India's largest historic mosques, rising above Old Delhi's lanes. Dress modestly, remove shoes and avoid prayer times unless attending worship.","timings":"Visitor access pauses during prayers","entryFee":"Entry generally free; camera rules may vary"},
     {"name":"Lotus Temple","description":"The Baháʼí House of Worship is known for its lotus-shaped architecture and quiet, non-denominational prayer hall. Silence and orderly entry are part of the experience.","timings":"Often closed Monday; verify before travel","entryFee":"Free"},
     {"name":"Lodhi Garden","description":"A landscaped public garden scattered with fifteenth-century tombs. It is ideal for a morning walk and pairs naturally with nearby museums and neighbourhood cafés.","timings":"Daily, daylight hours","entryFee":"Free"},
-    {"name":"National Museum","description":"A broad introduction to Indian art and archaeology that adds valuable context to the monuments seen across the city. Allow at least two hours and check gallery availability.","timings":"Verify current opening days","entryFee":"Ticketed"}
+    {"name":"National Museum","description":"A broad introduction to Indian art and archaeology that adds valuable context to the monuments seen across the city. Allow at least two hours and check gallery availability.","timings":"Closed Mondays and national holidays. Check the museum’s visitor page for current hours.","entryFee":"Ticketed"}
   ],
   "localFood": [
     {"name":"Chole Bhature","description":"Spiced chickpeas with large, freshly fried bread: rich, filling and best treated as breakfast or lunch.","whereToTry":"Established shops in Paharganj, Karol Bagh or Lajpat Nagar","price":"₹100–250"},

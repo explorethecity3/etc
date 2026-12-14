@@ -3,13 +3,13 @@ import CityDirectory from '@/components/CityDirectory'
 import { CITY_DIRECTORY } from '@/lib/indianCityDirectory'
 
 export const metadata = {
-  title: 'Indian City Directory — Tier 1, Tier 2 and Tier 3 Cities',
-  description: 'Search a practical directory of Indian Tier 1, Tier 2 and Tier 3 cities by name, state or editorial travel tier.',
+  title: 'Indian City Directory — Travel Guides and Itineraries',
+  description: 'Find an Indian destination by city or state, open its travel guide and build an itinerary.',
   alternates: { canonical: 'https://www.explorethecity.in/city-directory' },
 }
 
 export default function CityDirectoryPage() {
-  const guideCount = CITY_DIRECTORY.filter((city) => city.hasGuide).length
+  const guideCount = CITY_DIRECTORY.length
 
   return (
     <main className="min-h-screen bg-gray-50 pb-20">
@@ -17,7 +17,7 @@ export default function CityDirectoryPage() {
         <div className="container-custom max-w-4xl">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-orange-100">Find your next city</p>
           <h1 className="text-4xl font-extrabold md:text-6xl">Indian city directory</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/90">Looking for a city we haven’t written about yet? Start here. You can search across Tier 1, Tier 2 and Tier 3 destinations, then jump into one of our {guideCount} complete guides when it’s ready.</p>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/90">Search {guideCount} destinations by name or state. Every guide includes places to visit, food suggestions and a daily budget.</p>
         </div>
       </header>
 
@@ -25,7 +25,6 @@ export default function CityDirectoryPage() {
         <div className="mb-8 rounded-2xl border-l-4 border-orange-500 bg-orange-50 p-6 text-gray-700">
           <h2 className="text-xl font-bold text-gray-900">A quick word about the tiers</h2>
           <p className="mt-2 leading-relaxed">There isn’t one official Tier 1/2/3 list used everywhere in India. Employers, property sites and government departments classify cities differently. Here, the tiers are a simple editorial aid based on scale, connectivity and how travellers commonly plan—not a legal or economic ranking.</p>
-          <p className="mt-3 leading-relaxed">We’ve deliberately kept every city on this one directory page. A listing is not pretending to be a travel guide, and “guide in progress” really does mean we’re not publishing filler just to create another URL.</p>
         </div>
 
         <CityDirectory cities={CITY_DIRECTORY} />

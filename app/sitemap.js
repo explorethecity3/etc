@@ -9,14 +9,7 @@ import { DELHI_SEO_LANDINGS } from '@/lib/delhiSeoLandings'
 
 const SITE_UPDATED = new Date('2026-10-22')
 const LEGAL_UPDATED = new Date('2025-01-01')
-const CITY_GUIDE_SECTIONS = [
-  'places-to-explore',
-  'food',
-  'best-time',
-  'travel-tips',
-  'hidden-gems',
-  'budget',
-]
+const GUIDE_UPDATE = new Date('2026-12-14')
 
 export default function sitemap() {
   const baseUrl = 'https://www.explorethecity.in'
@@ -50,7 +43,7 @@ export default function sitemap() {
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: LEGAL_UPDATED,
+      lastModified: GUIDE_UPDATE,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
@@ -104,7 +97,7 @@ export default function sitemap() {
     },
     {
       url: `${baseUrl}/city-directory`,
-      lastModified: SITE_UPDATED,
+      lastModified: GUIDE_UPDATE,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -168,20 +161,11 @@ export default function sitemap() {
   const cityPages = citySlugs.map((slug) => {
     return {
       url: `${baseUrl}/cities/${slug}`,
-      lastModified: SITE_UPDATED,
+      lastModified: GUIDE_UPDATE,
       changeFrequency: 'weekly',
       priority: 0.9,
     }
   })
-
-  const cityGuidePages = citySlugs.flatMap((slug) =>
-    CITY_GUIDE_SECTIONS.map((section) => ({
-      url: `${baseUrl}/cities/${slug}/${section}`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    }))
-  )
 
   const itineraryPages = ITINERARY_LANDINGS.map((plan) => ({
     url: `${baseUrl}/itineraries/${plan.slug}`,
@@ -236,7 +220,6 @@ export default function sitemap() {
   return [
     ...staticPages,
     ...cityPages,
-    ...cityGuidePages,
     ...itineraryPages,
     ...bangaloreGuidePages,
     ...mumbaiGuidePages,

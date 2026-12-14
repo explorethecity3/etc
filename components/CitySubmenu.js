@@ -1,12 +1,16 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { isPrimaryCity } from '@/lib/indexingPolicy'
+import { useEffect, useState } from 'react'
 
 export default function CitySubmenu({ citySlug }) {
-  const pathname = usePathname()
-  const useGuidePages = isPrimaryCity(citySlug)
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const update = () => setActive(window.location.hash.slice(1))
+    update()
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [citySlug])
 
   const menuItems = [
     { name: 'About', path: `/cities/${citySlug}` },
@@ -18,12 +22,8 @@ export default function CitySubmenu({ citySlug }) {
     { name: 'Budget', section: 'budget' },
   ].map((item) => ({
     ...item,
-    path: item.path || (useGuidePages
-      ? `/cities/${citySlug}/${item.section}`
-      : `/cities/${citySlug}#${item.anchor || item.section}`),
+    path: item.path || `/cities/${citySlug}#${item.anchor || item.section}`,
   }))
-
-  const isActive = (path) => !path.includes('#') && pathname === path
 
   return (
     <div className="bg-white border-b border-gray-200 sticky top-20 z-40 shadow-sm">
@@ -33,8 +33,9 @@ export default function CitySubmenu({ citySlug }) {
             <Link
               key={item.path}
               href={item.path}
+              onClick={() => setActive(item.anchor || item.section || '')}
               className={`px-6 py-4 font-medium transition-all whitespace-nowrap border-b-2 ${
-                isActive(item.path)
+                active === (item.anchor || item.section || '')
                   ? 'text-primary border-primary'
                   : 'text-gray-600 border-transparent hover:text-primary hover:border-gray-300'
               }`}

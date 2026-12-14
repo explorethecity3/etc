@@ -29,15 +29,13 @@ export default function CityDirectory({ cities }) {
           <label className="relative block">
             <span className="sr-only">Search by city or state</span>
             <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Mysuru, Assam or Udaipur" className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Mysuru or Rajasthan" className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" />
           </label>
           <label>
             <span className="sr-only">Filter by tier</span>
             <select value={tier} onChange={(event) => setTier(event.target.value)} className="w-full rounded-xl border border-gray-300 bg-white p-3 text-base">
               <option value="all">Every tier</option>
-              <option value="1">Tier 1</option>
-              <option value="2">Tier 2</option>
-              <option value="3">Tier 3</option>
+              {[...new Set(cities.map(c => c.tier))].sort().map(t => <option key={t} value={t}>Tier {t}</option>)}
             </select>
           </label>
           <label>
@@ -49,7 +47,7 @@ export default function CityDirectory({ cities }) {
           </label>
         </div>
         <p className="mt-4 text-sm text-gray-600" aria-live="polite">
-          {visibleCities.length === 1 ? 'One city matches.' : `${visibleCities.length} cities match.`} Cities marked “full guide” also work in the itinerary planner.
+          {visibleCities.length === 1 ? 'One guide matches.' : `${visibleCities.length} guides match.`}
         </p>
       </div>
 
@@ -64,11 +62,7 @@ export default function CityDirectory({ cities }) {
                 </div>
                 <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-bold text-gray-700">Tier {city.tier}</span>
               </div>
-              {city.hasGuide ? (
-                <Link href={`/cities/${city.slug}`} className="mt-4 inline-flex items-center gap-2 font-semibold text-orange-700 hover:underline"><FaBookOpen aria-hidden="true" /> Read the full guide</Link>
-              ) : (
-                <p className="mt-4 text-sm text-gray-500">It’s on our research list. We’ll add a guide when there’s something genuinely useful to publish.</p>
-              )}
+              <Link href={`/cities/${city.slug}`} className="mt-4 inline-flex items-center gap-2 font-semibold text-orange-700 hover:underline"><FaBookOpen aria-hidden="true" /> Read the {city.name} guide</Link>
             </li>
           ))}
         </ul>

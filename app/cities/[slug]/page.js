@@ -10,7 +10,7 @@ import EditorialNote from '@/components/EditorialNote'
 import ComprehensiveCityGuide from '@/components/ComprehensiveCityGuide'
 import { getCityData, getAllCitySlugs } from '@/lib/cityData'
 import { getCityEditorial } from '@/lib/cityEditorial'
-import { getCityRobots, isPrimaryCity } from '@/lib/indexingPolicy'
+import { getCityRobots } from '@/lib/indexingPolicy'
 import { getItineraryLandingByCity } from '@/lib/itineraryLandingData'
 import { BANGALORE_SEO_LANDINGS } from '@/lib/bangaloreSeoLandings'
 import { MUMBAI_SEO_LANDINGS } from '@/lib/mumbaiSeoLandings'
@@ -153,9 +153,9 @@ export default function CityPage({ params }) {
                 <p className="mt-4 leading-7 text-gray-700">For a first day, keep Cubbon Park, the museum district, MG Road and Church Street together. Lalbagh and Basavanagudi form a second useful cluster. Bangalore Palace and ISKCON Temple sit in different directions, so adding both to an already full day usually means spending more time in traffic than sightseeing.</p>
                 <p className="mt-4 leading-7 text-gray-700">If you want interesting things to do beyond the headline attractions, make room for a proper dosa breakfast, an old neighbourhood walk or an evening around Church Street. The best plan is not the longest list; it is the one where the journeys between stops still leave time to enjoy them.</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Link href="/cities/bangalore/places-to-explore" className="rounded-full bg-white px-4 py-2 font-bold text-orange-800 shadow-sm">See Bangalore sightseeing places</Link>
-                  <Link href="/cities/bangalore/food" className="rounded-full bg-white px-4 py-2 font-bold text-orange-800 shadow-sm">Plan local food stops</Link>
-                  <Link href="/cities/bangalore/budget" className="rounded-full bg-white px-4 py-2 font-bold text-orange-800 shadow-sm">Check daily costs</Link>
+                  <Link href="#places" className="rounded-full bg-white px-4 py-2 font-bold text-orange-800 shadow-sm">See Bangalore sightseeing places</Link>
+                  <Link href="#food" className="rounded-full bg-white px-4 py-2 font-bold text-orange-800 shadow-sm">Plan local food stops</Link>
+                  <Link href="#budget" className="rounded-full bg-white px-4 py-2 font-bold text-orange-800 shadow-sm">Check daily costs</Link>
                 </div>
               </section>
             )}
@@ -227,9 +227,7 @@ export default function CityPage({ params }) {
                 ].map(([label, section, anchor = section]) => (
                   <Link
                     key={section}
-                    href={section === 'plan' || !isPrimaryCity(city.slug)
-                      ? `#${anchor}`
-                      : `/cities/${city.slug}/${section}`}
+                    href={`#${anchor}`}
                     className="rounded-full bg-white px-4 py-2 font-semibold text-primary shadow-sm border border-orange-100 hover:bg-orange-50"
                   >
                     {label}

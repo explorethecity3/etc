@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Jaipur in relief · Explore The City</title>
+  <link rel="stylesheet" href="./atlas.css"><script defer src="./atlas.js"></script>
+</head>
+<body>
+  <header><a href="/">Explore The City</a><span>FIELD ATLAS &nbsp; / &nbsp; Nº 01</span></header>
+  <main>
+    <div class="kicker">RAJASTHAN &nbsp; / &nbsp; INDIA</div>
+    <h1>Jaipur in relief<span>.</span></h1>
+    <p class="intro">Turn the Pink City in your hands. Tap a landmark to add it to your day.</p>
+    <div class="layout">
+      <section class="map" aria-label="Interactive Jaipur model">
+        <div class="maphead"><strong>The Pink City</strong><span>3D FIELD MODEL</span></div>
+        <canvas id="scene" tabindex="0" aria-label="Rotate using arrow keys. Use plus and minus to zoom. Select landmarks using the buttons below."></canvas>
+        <div class="bar"><span>Drag to orbit · Scroll or pinch to zoom</span><div>
+          <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset view</button>
+        </div></div>
+        <div class="legend"><div class="kicker">LANDMARK KEY &nbsp; / &nbsp; TAP TO ADD</div><div id="places"></div></div>
+      </section>
+      <aside><div class="kicker">YOUR FIELD NOTES</div><h2>My Jaipur day</h2><p id="summary"></p>
+        <ol id="plan"></ol><p id="empty">No stops yet. Try the pink façade of Hawa Mahal, or pick a name from the landmark key.</p>
+        <div class="fine">Visit times are planning estimates, excluding transfers, queues and breaks. This illustrated model is not to scale.</div>
+      </aside>
+    </div>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import './globals.css'
 import Navbar from '@/components/Navbar'
+import FieldAtlas from '@/components/FieldAtlas'
 import Footer from '@/components/Footer'
 import AdSenseLoader from '@/components/AdSenseLoader'
 import WebVitalsReporter from '@/components/WebVitalsReporter'
@@ -77,7 +78,9 @@ export default function RootLayout({ children }) {
         <WebVitalsReporter />
         <AdSenseLoader />
         <Navbar />
-        <main className="min-h-screen">
+        <a className="atlas-skip" href="#page-content">Skip the atlas and go to page content</a>
+        <FieldAtlas />
+        <main id="page-content" tabIndex={-1} className="min-h-screen">
           {children}
         </main>
         <Footer />

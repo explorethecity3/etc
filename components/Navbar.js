@@ -14,6 +14,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 100)
     }
 
+    handleScroll()
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -22,7 +23,7 @@ export default function Navbar() {
     <nav className={`shadow-lg fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled
         ? 'bg-primary'
-        : 'bg-transparent backdrop-blur-md bg-black/20'
+        : 'bg-slate-950/95 backdrop-blur-md'
     }`}>
       <div className="container-custom">
         <div className="flex justify-between items-center h-20">

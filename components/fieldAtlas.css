@@ -1,0 +1,28 @@
+.atlas-skip{position:fixed;left:1rem;top:-10rem;z-index:60;background:white;color:#202c2c;padding:.75rem 1rem}.atlas-skip:focus{top:1rem}
+.relief-band{background:radial-gradient(ellipse at 20% 0%,#30484a,#182a2b 65%);color:#fff3df;padding:6.35rem 0 1.45rem;border-bottom:5px solid #b8885b}
+.relief-inner{max-width:80rem;margin:auto;padding:0 clamp(1rem,4vw,3rem)}
+.relief-heading,.relief-pages,.relief-plan li{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.relief-band small{display:block;color:#e0ceb2;font-size:.74rem}.relief-heading small{letter-spacing:.18em;font-weight:700}.relief-heading h2{font:normal clamp(1.85rem,4vw,3.65rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.25rem 0}
+.relief-band button,.relief-link{min-height:38px;border-radius:.55rem}.relief-band button{padding:.35rem .65rem;border:1px solid #6b7873;color:#fff5e3;background:#243b3b;font-size:.84rem}.relief-band button:hover:not(:disabled),.relief-band button[aria-pressed=true]{background:#f5dcad;color:#273332;border-color:#f5dcad}.relief-band button:disabled{opacity:.42}.relief-mode{white-space:nowrap}
+.relief-spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:center}
+.relief-instrument{position:relative;background:radial-gradient(ellipse at center,#42605b,transparent 70%)}.relief-instrument svg{display:block;width:100%;height:clamp(13rem,25vw,19rem);touch-action:none;cursor:grab;user-select:none}.relief-instrument svg:active{cursor:grabbing}.relief-instrument [data-stop]{cursor:pointer}
+.relief-camera,.relief-key,.relief-pages{display:flex;flex-wrap:wrap;gap:.375rem}.relief-camera{justify-content:center}.relief-camera button{min-width:38px}
+.relief-key{margin:.7rem 0}.relief-key button{text-align:left}.relief-key b{margin-right:.42rem;font-size:.72rem;opacity:.75}
+.relief-pages{justify-content:flex-start;align-items:center;font-size:.8rem}.relief-link{display:inline-flex;align-items:center;color:#ffdc98;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.relief-index small{margin-top:.45rem}.relief-count{color:#ffdc98;font-weight:600;font-size:.9rem}.relief-plan{list-style:none;font-size:.875rem;margin-top:.4rem}.relief-plan li{border-top:1px solid #425957;padding:.16rem 0}.relief-plan button{background:transparent;border:none;text-decoration:underline}
+.relief-flat{padding-bottom:.8rem}.relief-flat h2{font-size:1.55rem}
+/* Give existing linked cards real depth without rotating text inputs or reports. */
+body:has(.relief-band:not(.relief-flat)) #page-content :is(a.group,.btn-primary,.btn-secondary){box-shadow:0 3px 0 #79563844,0 8px 18px #44332114}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){body:has(.relief-band:not(.relief-flat)) #page-content a.group:hover{transform:perspective(850px) translateY(-3px) rotateX(2deg)}}
+/* Original hero padding allowed for the fixed menu; the atlas now clears it. */
+#page-content :is(header,section,div):is(.pt-36,.pt-32){padding-top:clamp(3rem,7vw,6rem)}
+@media(max-width:700px){.relief-spread{grid-template-columns:1fr;gap:.8rem}.relief-band{padding-top:5.7rem}.relief-instrument svg{height:12.5rem}.relief-index p{font-size:.9rem}.relief-key{gap:.3rem}.relief-heading small{letter-spacing:.1em}}
+@media(pointer:coarse){.relief-band button,.relief-link{min-height:44px}.relief-camera button{min-width:44px}}
+@media print{.relief-band,.atlas-skip{display:none}}
+.relief-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.relief-actions .relief-check{background:#ffdc98;color:#182a2b;font-weight:700}
+.relief-plan li span,.relief-key button{min-width:0;overflow-wrap:anywhere}
+.relief-heading{flex-wrap:wrap}
+.relief-plan+.relief-actions{margin-block:.5rem}
+#atlas-day{scroll-margin-top:6rem}
+@media(max-width:700px){.relief-heading h2{font-size:1.6rem}.relief-heading small{font-size:.67rem}.relief-heading .relief-actions{margin-left:auto}}

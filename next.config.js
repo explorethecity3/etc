@@ -19,6 +19,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...['best-time', 'places-to-explore', 'food', 'hidden-gems', 'travel-tips', 'budget'].map(section => ({
+        source: `/cities/:slug/${section}`,
+        destination: `/cities/:slug#${section === 'places-to-explore' ? 'places' : section}`,
+        permanent: true,
+      })),
       {
         source: '/index.html',
         destination: '/',

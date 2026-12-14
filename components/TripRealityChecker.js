@@ -1,6 +1,7 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { atlasTransferKey, readAtlasDay } from '@/lib/atlasDay.mjs'
 import { FaCheckCircle, FaExclamationTriangle, FaExternalLinkAlt, FaPrint, FaRoute } from 'react-icons/fa'
 import { analyseTrip } from '@/lib/tripChecker'
 
@@ -48,10 +49,31 @@ export default function TripRealityChecker({ cities, initialCitySlug, initialPla
   const [selected, setSelected] = useState(() => initialPlaceNames.map((name) => startingCity.places.find((place) => place.name === name)?.id).filter(Boolean))
   const [report, setReport] = useState(null)
   const city = useMemo(() => cities.find((item) => item.slug === citySlug), [cities, citySlug])
+  const [importNote, setImportNote] = useState('')
+
+  useEffect(() => {
+    if (window.location.pathname !== '/trip-checker' || window.location.hash !== '#atlas-day') return
+    let day
+    try {
+      day = readAtlasDay(sessionStorage.getItem(atlasTransferKey), cities)
+      sessionStorage.removeItem(atlasTransferKey)
+      window.history.replaceState(window.history.state, '', '/trip-checker')
+    } catch {}
+    if (day) {
+      setCitySlug(day.slug)
+      setSelected(day.ids)
+      setReport(null)
+      setImportNote('Your atlas stops are in order below. Adjust the start time and pace, then select Check my day.')
+    } else {
+      setImportNote('No matching atlas plan was found. Choose your destination and stops below.')
+    }
+    document.getElementById('atlas-day')?.scrollIntoView()
+  }, [cities])
 
   function changeCity(event) {
     const nextCity = event.target.value
     setCitySlug(nextCity)
+    setImportNote('')
     setSelected([])
     setReport(null)
     trackEvent('checker_destination_selected', { destination: nextCity })
@@ -90,9 +112,9 @@ export default function TripRealityChecker({ cities, initialCitySlug, initialPla
 
   return (
     <div className="grid gap-8 lg:grid-cols-[420px_1fr] items-start">
-      <form onSubmit={checkTrip} className="rounded-2xl bg-white p-6 shadow-xl border border-orange-100 lg:sticky lg:top-24">
+      <form id="atlas-day" onSubmit={checkTrip} className="min-w-0 rounded-2xl bg-white p-4 sm:p-6 shadow-xl border border-orange-100 lg:sticky lg:top-24">
         <h2 className="text-2xl font-bold text-gray-900">Build one day</h2>
-        <p className="mt-2 mb-6 text-sm text-gray-600">Choose stops in the order you plan to visit them. We do not save your selections.</p>
+        <p role="status" className="mt-2 mb-6 text-sm text-gray-600">{importNote || 'Choose stops in visit order. Changes here do not overwrite your atlas list.'}</p>
 
         <label className="block font-semibold mb-2" htmlFor="checker-city">Destination</label>
         <select id="checker-city" value={citySlug} onChange={changeCity} className="w-full rounded-lg border p-3 mb-5">
@@ -136,7 +158,7 @@ export default function TripRealityChecker({ cities, initialCitySlug, initialPla
         <p className="text-xs text-gray-500 mt-3">Planning data reviewed {city.lastReviewed}. Always verify time-sensitive information.</p>
       </form>
 
-      <section id="reality-report" aria-live="polite">
+      <section id="reality-report" className="min-w-0 scroll-mt-24" aria-live="polite">
         {!report ? <div className="min-h-[520px] rounded-2xl border-2 border-dashed border-orange-200 bg-orange-50/50 p-10 flex flex-col items-center justify-center text-center"><FaRoute className="text-5xl text-orange-700 mb-5" /><h2 className="text-3xl font-bold">Will your day actually work?</h2><p className="mt-3 max-w-xl text-gray-600">Select places in your intended order. The report checks total time, area changes, pace and traveller fit.</p></div> : <div className="space-y-6">
           <div className="rounded-2xl bg-white p-7 shadow-lg border"><p className="uppercase tracking-widest text-sm font-bold text-gray-500">Reality score</p><div className="mt-2 flex flex-wrap items-end gap-4"><span className={`text-7xl font-black ${scoreColour}`}>{report.score}</span><span className="text-2xl font-bold mb-2">/100 · {report.verdict}</span></div><p className="mt-3 text-gray-600">Confidence: {report.confidence}</p><div className="mt-6 grid grid-cols-3 gap-3 text-center"><div className="rounded-lg bg-gray-50 p-3"><strong className="block">{durationLabel(report.metrics.visitMinutes)}</strong><span className="text-xs text-gray-500">at places</span></div><div className="rounded-lg bg-gray-50 p-3"><strong className="block">{durationLabel(report.metrics.travelMinutes)}</strong><span className="text-xs text-gray-500">transfers</span></div><div className="rounded-lg bg-gray-50 p-3"><strong className="block">{durationLabel(report.metrics.totalMinutes)}</strong><span className="text-xs text-gray-500">day total</span></div></div></div>
 
@@ -144,6 +166,7 @@ export default function TripRealityChecker({ cities, initialCitySlug, initialPla
 
           <div className="rounded-2xl bg-gray-900 text-white p-6">
             <h3 className="text-xl font-bold">{report.changed ? 'A more compact order' : 'Your route order is already compact'}</h3>
+            {report.changed && <p className="mt-2 text-sm text-emerald-200">Grouping stops saves about {durationLabel(report.metrics.savedMinutes)} in estimated transfers. Your score above is for the original order.</p>}
             <p className="mt-2 text-sm text-gray-300">Use these details as a planning starting point. Reconfirm hours, closures and ticket prices before you leave.</p>
             <ol className="mt-5 space-y-5">
               {report.improved.map((place, index) => (

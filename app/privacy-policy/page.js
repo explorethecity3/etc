@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
       <div className="container-custom py-16">
         <div className="max-w-4xl mx-auto prose prose-lg">
           <p className="text-gray-600 mb-8">
-            <strong>Last Updated:</strong> October 6, 2026
+            <strong>Last Updated:</strong> December 14, 2026
           </p>
 
           <section className="mb-12">
@@ -89,6 +89,7 @@ export default function PrivacyPolicyPage() {
 
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-gray-800 mb-4">4. Cookies and Tracking Technologies</h2>
+            <p className="text-gray-700 leading-relaxed mb-4">The field atlas stores your view preference and selected stops in this browser. Clear site data to remove them, or remove individual stops in the atlas. Opening the day checker from the atlas passes the ordered stops within this tab. Our analytics events count tool use by destination and number of stops, not the names of your selected stops.</p>
             <p className="text-gray-700 leading-relaxed mb-4">
               We use cookies and similar tracking technologies to track activity on our website and store certain information. Cookies are small data files stored on your device. We use both session cookies (which expire when you close your browser) and persistent cookies (which remain on your device until deleted).
             </p>
@@ -114,7 +115,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc pl-6 text-gray-700 space-y-2">
               <li>Google Analytics for website analytics</li>
-              <li>Google AdSense for advertising</li>
+              <li>Monetag for advertising and Google AdSense for site review and advertising where enabled</li>
               <li>Web3Forms for processing contact form submissions</li>
               <li>Hosting and content delivery services</li>
             </ul>
@@ -126,7 +127,7 @@ export default function PrivacyPolicyPage() {
 
             <h3 className="text-2xl font-semibold text-gray-800 mb-3 mt-6">5.2 Google AdSense &amp; Advertising</h3>
             <p className="text-gray-700 leading-relaxed mb-4">
-              We use Google AdSense, a third-party advertising service provided by Google LLC, to display advertisements on our website. Google AdSense and its partners use cookies and similar technologies to serve ads based on your prior visits to this website or other websites on the internet.
+              Where Google advertising is enabled, Google AdSense and its partners may use cookies and similar technologies to serve ads based on prior visits to this website or other websites.
             </p>
             <ul className="list-disc pl-6 text-gray-700 space-y-2 mb-4">
               <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to our website or other websites.</li>
